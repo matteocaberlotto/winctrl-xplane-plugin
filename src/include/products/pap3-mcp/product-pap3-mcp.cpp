@@ -11,6 +11,7 @@
 #include "profiles/laminar-sr22-pap3-mcp-profile.h"
 #include "profiles/laminar-c172-g1000-pap3-mcp-profile.h"
 #include "profiles/laminar-c172-analog-pap3-mcp-profile.h"
+#include "profiles/laminar-citation-x-pap3-mcp-profile.h"
 #include "profiles/cl650-pap3-mcp-profile.h"
 #include "profiles/felis-742-pap3-mcp-profile.h"
 #include "profiles/ff767-pap3-mcp-profile.h"
@@ -114,6 +115,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (LaminarC172AnalogPAP3MCPProfile::IsEligible()) {
         profile = new LaminarC172AnalogPAP3MCPProfile(this);
+        profileReady = true;
+    } else if (LaminarCitationXPAP3MCPProfile::IsEligible()) {
+        profile = new LaminarCitationXPAP3MCPProfile(this);
         profileReady = true;
     } else if (LaminarSR22PAP3MCPProfile::IsEligible()) {
         profile = new LaminarSR22PAP3MCPProfile(this);
