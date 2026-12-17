@@ -94,7 +94,7 @@ const std::vector<std::string> &Laminar737PAP3MCPProfile::displayDatarefs() cons
         "sim/cockpit2/autopilot/altitude_dial_ft",
         "sim/cockpit2/autopilot/vvi_dial_fpm",
         "sim/cockpit/radios/nav1_obs_degm",
-        "sim/cockpit/radios/nav2_obs_degm",
+        "laminar/B738/autopilot/course_copilot",
         "sim/cockpit2/autopilot/autopilot_has_power"};
     return datarefs;
 }
@@ -126,8 +126,8 @@ const std::unordered_map<uint16_t, PAP3MCPButtonDef> &Laminar737PAP3MCPProfile::
         {22, {"HDG INC", "sim/autopilot/heading_up"}},
         {23, {"ALT DEC", "sim/autopilot/altitude_down"}},
         {24, {"ALT INC", "sim/autopilot/altitude_up"}},
-        {25, {"CRS FO DEC", "sim/radios/obs2_down"}},
-        {26, {"CRS FO INC", "sim/radios/obs2_up"}},
+        {25, {"CRS FO DEC", "laminar/B738/autopilot/course_copilot_dn"}},
+        {26, {"CRS FO INC", "laminar/B738/autopilot/course_copilot_up"}},
         {38, {"VS DEC", "sim/autopilot/vertical_speed_down"}},
         {39, {"VS INC", "sim/autopilot/vertical_speed_up"}}};
     return buttons;
@@ -140,7 +140,7 @@ const std::vector<PAP3MCPEncoderDef> &Laminar737PAP3MCPProfile::encoderDefs() co
         {2, "HDG", "sim/autopilot/heading_up", "sim/autopilot/heading_down"},
         {3, "ALT", "sim/autopilot/altitude_up", "sim/autopilot/altitude_down"},
         {4, "V/S", "sim/autopilot/vertical_speed_up", "sim/autopilot/vertical_speed_down"},
-        {5, "CRS FO", "sim/radios/obs2_up", "sim/radios/obs2_down"}};
+        {5, "CRS FO", "laminar/B738/autopilot/course_copilot_up", "laminar/B738/autopilot/course_copilot_dn"}};
     return encoders;
 }
 
@@ -153,7 +153,7 @@ void Laminar737PAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
     data.verticalSpeed = dataref->getCached<float>("sim/cockpit2/autopilot/vvi_dial_fpm");
     data.verticalSpeedVisible = true; // Always show for Laminar
     data.crsCapt = static_cast<int>(dataref->getCached<float>("sim/cockpit/radios/nav1_obs_degm"));
-    data.crsFo = static_cast<int>(dataref->getCached<float>("sim/cockpit/radios/nav2_obs_degm"));
+    data.crsFo = dataref->getCached<int>("laminar/B738/autopilot/course_copilot");
 
     data.digitA = false;
     data.digitB = false;
@@ -184,5 +184,62 @@ void Laminar737PAP3MCPProfile::encoderRotated(const PAP3MCPEncoderDef *encoder, 
 
     for (int i = 0; i < steps; i++) {
         Dataref::getInstance()->executeCommand(cmd);
+    }
+}
+
+void Laminar737PAP3MCPProfile::handleSwitchChanged(uint8_t byteOffset, uint8_t bitMask, bool state) {
+    auto dataref = Dataref::getInstance();
+
+    // Maintained switches must match their cockpit counterparts, not simply
+    // toggle on every HID report. A toggle is issued only when states differ.
+    auto syncSwitch = [dataref](const char *ref, const char *command, bool target) {
+        if (!dataref->exists(ref)) {
+            std::string message = "[PAP3 Laminar 737] Switch DataRef missing: ";
+            message += ref;
+            message += "\n";
+            XPLMDebugString(message.c_str());
+            return;
+        }
+        if ((dataref->get<float>(ref) > 0.5f) != target) {
+            dataref->executeCommand(command);
+        }
+    };
+
+    // Flight directors: the active line represents ON, release means OFF.
+    if (byteOffset == 0x04 && bitMask == 0x08) {
+        syncSwitch("laminar/B738/autopilot/flight_director_pos",
+                   "laminar/B738/autopilot/flight_director_toggle", state);
+        return;
+    }
+    if (byteOffset == 0x04 && bitMask == 0x20) {
+        syncSwitch("laminar/B738/autopilot/flight_director_fo_pos",
+                   "laminar/B738/autopilot/flight_director_fo_toggle", state);
+        return;
+    }
+
+    // The user's PAP3 mapping (also used in FlightGear) has the down bar
+    // at index 32, the up bar at index 31. Only process the new active line.
+    // The B738 disconnect position is 1 = down, 0 = up.
+    if (state && ((byteOffset == 0x04 && bitMask == 0x80) ||
+                  (byteOffset == 0x05 && bitMask == 0x01))) {
+        bool barDown = byteOffset == 0x05;
+        syncSwitch("laminar/B738/autopilot/disconnect_pos",
+                   "laminar/B738/autopilot/disconnect_toggle", barDown);
+        return;
+    }
+
+    // A/T: use the same armed state already verified for the LED. The
+    // product routes spring-return switches through its Standard mode and
+    // maintained switches through its Magnetic mode.
+    if (state && byteOffset == 0x06 && (bitMask == 0x01 || bitMask == 0x02)) {
+        bool armed = bitMask == 0x01;
+        if (dataref->get<bool>("sim/cockpit2/autopilot/autothrottle_arm") != armed) {
+            if (XPLMFindCommand("laminar/B738/autopilot/autothrottle_arm_toggle")) {
+                dataref->executeCommand("laminar/B738/autopilot/autothrottle_arm_toggle");
+            } else {
+                dataref->executeCommand(armed ? "sim/autopilot/autothrottle_arm"
+                                              : "sim/autopilot/autothrottle_hard_off");
+            }
+        }
     }
 }
