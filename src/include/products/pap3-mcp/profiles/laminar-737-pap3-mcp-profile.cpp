@@ -57,7 +57,7 @@ Laminar737PAP3MCPProfile::Laminar737PAP3MCPProfile(ProductPAP3MCP *product) : PA
         {PAP3MCPLed::CWS_A,   "laminar/B738/autopilot/cws_a_status"},
         {PAP3MCPLed::CMD_B,   "laminar/B738/autopilot/cmd_b_status"},
         {PAP3MCPLed::CWS_B,   "laminar/B738/autopilot/cws_b_status"},
-        {PAP3MCPLed::AT_ARM,  "laminar/B738/autopilot/autothrottle_status", "laminar/B738/autopilot/autothrottle_status1"},
+        {PAP3MCPLed::AT_ARM,  "sim/cockpit2/autopilot/autothrottle_arm"},
         {PAP3MCPLed::MA_CAPT, "laminar/B738/autopilot/master_capt_status"},
         {PAP3MCPLed::MA_FO,   "laminar/B738/autopilot/master_fo_status"},
     };
