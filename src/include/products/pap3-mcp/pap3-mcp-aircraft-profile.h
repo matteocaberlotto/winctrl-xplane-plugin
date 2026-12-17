@@ -141,6 +141,12 @@ class PAP3MCPAircraftProfile {
             (void) switchByte;
         }
 
+        // Optional per-aircraft handling of the spring-return A/T switch.
+        // Return true to suppress the generic Boeing-style latched state.
+        virtual bool handleMomentaryATPress() {
+            return false;
+        }
+
         // Maintained switch handler - default does nothing, Zibo profile overrides
         virtual void handleSwitchChanged(uint8_t byteOffset, uint8_t bitMask, bool state) {
             (void) byteOffset;
