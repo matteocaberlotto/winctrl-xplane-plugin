@@ -22,10 +22,65 @@ Laminar737PAP3MCPProfile::Laminar737PAP3MCPProfile(ProductPAP3MCP *product) : PA
     },
         this);
 
-    Dataref::getInstance()->monitorExistingDataref<bool>("sim/cockpit2/autopilot/autopilot_has_power", [](bool poweredOn) {
+    // The device starts with the general annunciator brightness at zero.
+    // Keep this separate from panel/LCD backlighting: a dark MCP can still
+    // have illuminated mode annunciators.
+    auto dataref = Dataref::getInstance();
+    dataref->monitorExistingDataref<bool>("sim/cockpit2/autopilot/autopilot_has_power", [product](bool poweredOn) {
+        product->setLedBrightness(PAP3MCPLed::OVERALL_LED_BRIGHTNESS, poweredOn ? 180 : 0);
         Dataref::getInstance()->executeChangedCallbacksForDataref("sim/cockpit2/electrical/instrument_brightness_ratio_manual");
     },
         this);
+    product->setLedBrightness(PAP3MCPLed::OVERALL_LED_BRIGHTNESS,
+        dataref->get<bool>("sim/cockpit2/autopilot/autopilot_has_power") ? 180 : 0);
+
+    // Read the aircraft's own MCP annunciator states, not the last button
+    // pressed: the lights also follow mouse commands and automatic mode changes.
+    // Some B738 variants expose the same annunciator with a different suffix.
+    struct LedMapping {
+        PAP3MCPLed led;
+        const char *primary;
+        const char *alternate = nullptr;
+    };
+    static const LedMapping mappings[] = {
+        {PAP3MCPLed::N1,      "laminar/B738/autopilot/n1_status",           "laminar/B738/autopilot/n1_status1"},
+        {PAP3MCPLed::SPEED,   "laminar/B738/autopilot/speed_status1",       "laminar/B738/autopilot/speed_status"},
+        {PAP3MCPLed::VNAV,    "laminar/B738/autopilot/vnav_status1",        "laminar/B738/autopilot/vnav_status"},
+        {PAP3MCPLed::LVL_CHG, "laminar/B738/autopilot/lvl_chg_status"},
+        {PAP3MCPLed::HDG_SEL, "laminar/B738/autopilot/hdg_sel_status"},
+        {PAP3MCPLed::LNAV,    "laminar/B738/autopilot/lnav_status"},
+        {PAP3MCPLed::VORLOC,  "laminar/B738/autopilot/vorloc_status"},
+        {PAP3MCPLed::APP,     "laminar/B738/autopilot/app_status"},
+        {PAP3MCPLed::ALT_HLD, "laminar/B738/autopilot/alt_hld_status"},
+        {PAP3MCPLed::VS,      "laminar/B738/autopilot/vs_status"},
+        {PAP3MCPLed::CMD_A,   "laminar/B738/autopilot/cmd_a_status"},
+        {PAP3MCPLed::CWS_A,   "laminar/B738/autopilot/cws_a_status"},
+        {PAP3MCPLed::CMD_B,   "laminar/B738/autopilot/cmd_b_status"},
+        {PAP3MCPLed::CWS_B,   "laminar/B738/autopilot/cws_b_status"},
+        {PAP3MCPLed::AT_ARM,  "laminar/B738/autopilot/autothrottle_status", "laminar/B738/autopilot/autothrottle_status1"},
+        {PAP3MCPLed::MA_CAPT, "laminar/B738/autopilot/master_capt_status"},
+        {PAP3MCPLed::MA_FO,   "laminar/B738/autopilot/master_fo_status"},
+    };
+
+    for (const auto &mapping : mappings) {
+        const char *ref = mapping.primary;
+        if (!dataref->exists(ref) && mapping.alternate && dataref->exists(mapping.alternate)) {
+            ref = mapping.alternate;
+        }
+
+        // Register even a not-yet-present DataRef: the monitor can resolve it
+        // later if aircraft initialization is still in progress.
+        std::string message = "[PAP3 Laminar 737] LED DataRef ";
+        message += ref;
+        message += dataref->exists(ref) ? " found\n" : " not found\n";
+        XPLMDebugString(message.c_str());
+
+        auto updateLed = [product, led = mapping.led](int status) {
+            product->setLedBrightness(led, status > 0 ? 1 : 0);
+        };
+        dataref->monitorExistingDataref<int>(ref, updateLed, this);
+        updateLed(dataref->get<int>(ref));
+    }
 }
 
 bool Laminar737PAP3MCPProfile::IsEligible() {
@@ -39,7 +94,8 @@ const std::vector<std::string> &Laminar737PAP3MCPProfile::displayDatarefs() cons
         "sim/cockpit2/autopilot/altitude_dial_ft",
         "sim/cockpit2/autopilot/vvi_dial_fpm",
         "sim/cockpit/radios/nav1_obs_degm",
-        "sim/cockpit/radios/nav2_obs_degm"};
+        "sim/cockpit/radios/nav2_obs_degm",
+        "sim/cockpit2/autopilot/autopilot_has_power"};
     return datarefs;
 }
 
