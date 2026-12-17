@@ -7,7 +7,9 @@
 #include <cctype>
 #include <dbt.h>
 #include <functional>
+extern "C" {
 #include <hidsdi.h>
+}
 #include <initguid.h>
 #include <iostream>
 #include <map>
