@@ -17,7 +17,10 @@
 #include <IOKit/hid/IOHIDLib.h>
 typedef IOHIDDeviceRef HIDDeviceHandle;
 #elif IBM
+extern "C" {
 #include <hidsdi.h>
+#include <hidpi.h>
+}
 #include <setupapi.h>
 #include <windows.h>
 typedef HANDLE HIDDeviceHandle;

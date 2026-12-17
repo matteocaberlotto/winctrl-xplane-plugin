@@ -19,7 +19,9 @@ typedef IOHIDManagerRef HIDManagerHandle;
 typedef IOHIDDeviceRef HIDDeviceHandle;
 #elif IBM
 #include <dbt.h>
+extern "C" {
 #include <hidsdi.h>
+}
 #include <setupapi.h>
 #include <windows.h>
 typedef void *HIDManagerHandle;
