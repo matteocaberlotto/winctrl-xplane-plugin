@@ -14,6 +14,7 @@
 #include "profiles/ff777-pap3-mcp-profile.h"
 #include "profiles/fps748-pap3-mcp-profile.h"
 #include "profiles/laminar-737-pap3-mcp-profile.h"
+#include "profiles/fa-a320-pap3-mcp-profile.h"
 #include "profiles/q4xp-pap3-mcp-profile.h"
 #include "profiles/dwsim-atr72-pap3-mcp-profile.h"
 #include "profiles/rotatemd80-pap3-mcp-profile.h"
@@ -95,6 +96,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (Felis742PAP3MCPProfile::IsEligible()) {
         profile = new Felis742PAP3MCPProfile(this);
+        profileReady = true;
+    } else if (FAA320PAP3MCPProfile::IsEligible()) {
+        profile = new FAA320PAP3MCPProfile(this);
         profileReady = true;
     } else if (Laminar737PAP3MCPProfile::IsEligible()) {
         profile = new Laminar737PAP3MCPProfile(this);
