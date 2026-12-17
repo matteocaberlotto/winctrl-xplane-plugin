@@ -8,6 +8,7 @@
 #include "profiles/aerobask-falcon8x-pap3-mcp-profile.h"
 #include "profiles/aerobask-phenom-pap3-mcp-profile.h"
 #include "profiles/b58-pap3-mcp-profile.h"
+#include "profiles/laminar-sr22-pap3-mcp-profile.h"
 #include "profiles/cl650-pap3-mcp-profile.h"
 #include "profiles/felis-742-pap3-mcp-profile.h"
 #include "profiles/ff767-pap3-mcp-profile.h"
@@ -105,6 +106,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (AerobaskFalcon8XPAP3MCPProfile::IsEligible()) {
         profile = new AerobaskFalcon8XPAP3MCPProfile(this);
+        profileReady = true;
+    } else if (LaminarSR22PAP3MCPProfile::IsEligible()) {
+        profile = new LaminarSR22PAP3MCPProfile(this);
         profileReady = true;
     } else if (B58PAP3MCPProfile::IsEligible()) {
         profile = new B58PAP3MCPProfile(this);
