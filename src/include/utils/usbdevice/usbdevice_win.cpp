@@ -4,7 +4,6 @@
 #include "usbdevice.h"
 
 #include <chrono>
-#include <hidsdi.h>
 #include <iostream>
 #include <setupapi.h>
 #include <thread>
@@ -12,6 +11,7 @@
 #include <XPLMUtilities.h>
 
 extern "C" {
+#include <hidsdi.h>
 #include <hidpi.h>
 }
 
