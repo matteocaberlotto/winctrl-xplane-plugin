@@ -6,7 +6,7 @@
 .RECIPEPREFIX := >
 SHELL := /bin/bash
 JOBS ?= 4
-SDK_RELEASE ?= 411
+SDK_RELEASE ?= 420
 SDK_URL ?= https://developer.x-plane.com/wp-content/plugins/code-sample-generation/sdk_zip_files/XPSDK$(SDK_RELEASE).zip
 SDK_HEADER := SDK/CHeaders/XPLM/XPLMDefs.h
 BUILD_DIR := build/win
