@@ -781,8 +781,10 @@ void ProductPAP3MCP::didReceiveButton(uint16_t hardwareButtonIndex, bool pressed
             bool wasPressed = pressedButtonIndices.count(hardwareButtonIndex) > 0;
             if (pressed && !wasPressed) {
                 pressedButtonIndices.insert(hardwareButtonIndex);
-                standardModeATArmed = !standardModeATArmed;
-                profile->handleSwitchChanged(0x06, standardModeATArmed ? 0x01 : 0x02, true);
+                if (!profile->handleMomentaryATPress()) {
+                    standardModeATArmed = !standardModeATArmed;
+                    profile->handleSwitchChanged(0x06, standardModeATArmed ? 0x01 : 0x02, true);
+                }
             } else if (!pressed && wasPressed) {
                 pressedButtonIndices.erase(hardwareButtonIndex);
             }

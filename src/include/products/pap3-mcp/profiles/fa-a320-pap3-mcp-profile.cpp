@@ -14,7 +14,8 @@ constexpr const char *speedWindow = "sim/cockpit2/autopilot/vnav_speed_window_op
 constexpr const char *headingWindow = "laminar/A333/autopilot/hdg_window_open";
 constexpr const char *vsWindow = "laminar/A333/autopilot/vvi_fpa_window_open";
 constexpr const char *navDot = "laminar/A333/autopilot/hdg_nav_dot";
-constexpr const char *athrRef = "sim/cockpit2/autopilot/autothrottle_arm";
+// Match the FA FCU: -1 = off, 0 = armed, positive = active.
+constexpr const char *athrRef = "sim/cockpit2/autopilot/autothrottle_enabled";
 constexpr const char *athrCommand = "laminar/A333/autopilot/a_thr_toggle";
 constexpr const char *trkRef = "sim/cockpit2/autopilot/trk_fpa";
 constexpr const char *altMode = "sim/cockpit2/autopilot/altitude_mode";
@@ -73,7 +74,13 @@ FAA320PAP3MCPProfile::FAA320PAP3MCPProfile(ProductPAP3MCP *product)
         "laminar/A333/autopilot/ap1_on" : "laminar/A333/annun/autopilot/ap1_mode", PAP3MCPLed::CMD_A);
     led(refs->exists("laminar/A333/autopilot/ap2_on") ?
         "laminar/A333/autopilot/ap2_on" : "laminar/A333/annun/autopilot/ap2_mode", PAP3MCPLed::CMD_B);
-    led(athrRef, PAP3MCPLed::AT_ARM);
+    if (refs->exists(athrRef)) {
+        auto athrLed = [product](int mode) {
+            product->setLedBrightness(PAP3MCPLed::AT_ARM, mode >= 0 ? 1 : 0);
+        };
+        refs->monitorExistingDataref<int>(athrRef, athrLed, this);
+        athrLed(refs->get<int>(athrRef));
+    }
     led("laminar/A333/annun/autopilot/loc_mode", PAP3MCPLed::VORLOC);
     led("laminar/A333/annun/autopilot/appr_mode", PAP3MCPLed::APP);
     led("sim/cockpit2/autopilot/fms_vnav", PAP3MCPLed::VNAV);
@@ -207,6 +214,13 @@ void FAA320PAP3MCPProfile::encoderRotated(const PAP3MCPEncoderDef *encoder, int8
     }
 }
 
+bool FAA320PAP3MCPProfile::handleMomentaryATPress() {
+    // One physical upward movement is one native Airbus FCU button press.
+    // No synthetic switch state: the aircraft owns A/THR state.
+    execute(athrCommand);
+    return true;
+}
+
 void FAA320PAP3MCPProfile::handleSwitchChanged(uint8_t byteOffset, uint8_t bitMask, bool state) {
     if (byteOffset == 0x04 && bitMask == 0x08) {
         execute(state ? "sim/autopilot/fdir_command_bars_on" : "sim/autopilot/fdir_command_bars_off");
@@ -216,7 +230,10 @@ void FAA320PAP3MCPProfile::handleSwitchChanged(uint8_t byteOffset, uint8_t bitMa
         // Same physical down line validated on Matteo's PAP3 with the 737.
         execute("laminar/A333/buttons/capt_sidestick_pb");
     } else if (state && byteOffset == 0x06 && (bitMask == 0x01 || bitMask == 0x02)) {
-        if (Dataref::getInstance()->get<bool>(athrRef) != (bitMask == 0x01)) {
+        // Magnetic/maintained switch: use the same state test as FA's FCU.
+        auto refs = Dataref::getInstance();
+        if (refs->exists(athrRef) &&
+            (refs->get<int>(athrRef) >= 0) != (bitMask == 0x01)) {
             execute(athrCommand);
         }
     }
