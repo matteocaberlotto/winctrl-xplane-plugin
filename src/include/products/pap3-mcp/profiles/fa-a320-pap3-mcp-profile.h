@@ -14,6 +14,7 @@ class FAA320PAP3MCPProfile : public PAP3MCPAircraftProfile {
         void updateDisplayData(PAP3MCPDisplayData &data) override;
         void buttonPressed(const PAP3MCPButtonDef *button, XPLMCommandPhase phase) override;
         void encoderRotated(const PAP3MCPEncoderDef *encoder, int8_t delta) override;
+        bool handleMomentaryATPress() override;
         void handleSwitchChanged(uint8_t byteOffset, uint8_t bitMask, bool state) override;
 };
 
