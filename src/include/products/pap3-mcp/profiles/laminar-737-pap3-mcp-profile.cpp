@@ -205,15 +205,21 @@ void Laminar737PAP3MCPProfile::handleSwitchChanged(uint8_t byteOffset, uint8_t b
         }
     };
 
-    // Flight directors: the active line represents ON, release means OFF.
-    if (byteOffset == 0x04 && bitMask == 0x08) {
-        syncSwitch("laminar/B738/autopilot/flight_director_pos",
-                   "laminar/B738/autopilot/flight_director_toggle", state);
-        return;
-    }
-    if (byteOffset == 0x04 && bitMask == 0x20) {
-        syncSwitch("laminar/B738/autopilot/flight_director_fo_pos",
-                   "laminar/B738/autopilot/flight_director_fo_toggle", state);
+    // X-Plane 12 provides separate command-bar switches for each side.
+    // Use explicit ON/OFF commands rather than toggling the legacy B738
+    // animation DataRefs, and do not change the servo engagement mode.
+    if (byteOffset == 0x04 && (bitMask == 0x08 || bitMask == 0x20)) {
+        bool captain = bitMask == 0x08;
+        const char *command = captain
+            ? (state ? "sim/autopilot/fdir_command_bars_on" : "sim/autopilot/fdir_command_bars_off")
+            : (state ? "sim/autopilot/fdir2_command_bars_on" : "sim/autopilot/fdir2_command_bars_off");
+        std::string message = "[PAP3 Laminar 737] FD ";
+        message += captain ? "CAPT " : "FO ";
+        message += state ? "ON -> " : "OFF -> ";
+        message += command;
+        message += "\n";
+        XPLMDebugString(message.c_str());
+        dataref->executeCommand(command);
         return;
     }
 
