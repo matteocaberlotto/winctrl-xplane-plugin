@@ -101,6 +101,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
     } else if (Felis742PAP3MCPProfile::IsEligible()) {
         profile = new Felis742PAP3MCPProfile(this);
         profileReady = true;
+    } else if (LaminarA333PAP3MCPProfile::IsEligible()) {
+        profile = new LaminarA333PAP3MCPProfile(this);
+        profileReady = true;
     } else if (FAA320PAP3MCPProfile::IsEligible()) {
         profile = new FAA320PAP3MCPProfile(this);
         profileReady = true;
