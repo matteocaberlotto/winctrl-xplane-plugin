@@ -185,7 +185,8 @@ const std::unordered_map<uint16_t, PAP3MCPButtonDef> &FAA320PAP3MCPProfile::butt
     if (!stockA333) return buttons;
     static const auto laminarButtons = [] {
         auto result = buttons;
-        result.at(16).dataref = "sim/autopilot/altitude_hold";
+        result.at(8) = {"ALT HLD / level off", "sim/autopilot/altitude_hold"};
+        result.at(16) = {"ALT INTV / 100-1000 ft", "sim/aircraft/autopilot/alt_step_ft"};
         return result;
     }();
     return laminarButtons;
@@ -226,6 +227,21 @@ void FAA320PAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
 void FAA320PAP3MCPProfile::buttonPressed(const PAP3MCPButtonDef *button, XPLMCommandPhase phase) {
     if (!button || phase != xplm_CommandBegin || button->dataref.empty()) return;
     auto refs = Dataref::getInstance();
+    if (stockA333 && button->dataref == "sim/aircraft/autopilot/alt_step_ft") {
+        // Read the selector on each press, including changes made in the cockpit.
+        const auto *step = button->dataref.c_str();
+        const float feet = refs->exists(step) ? refs->get<float>(step) : 0.0f;
+        const bool coarse = feet == 1000.0f ? true : (feet == 100.0f ? false : lastCoarseStep);
+        const char *command = coarse ? "laminar/A333/autopilot/alt_step_left"
+                                     : "laminar/A333/autopilot/alt_step_right";
+        if (auto handle = XPLMFindCommand(command)) {
+            XPLMCommandOnce(handle);
+            lastCoarseStep = !coarse;
+        } else {
+            XPLMDebugString("[PAP3 Laminar A333] ALT INTV step command unavailable\n");
+        }
+        return;
+    }
     if (refs->get<bool>(trkRef)) {
         if (button->dataref == "sim/autopilot/vertical_speed_up") {
             execute("laminar/A333/autopilot/fpa_increase");
