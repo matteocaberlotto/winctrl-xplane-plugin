@@ -22,6 +22,7 @@ class FAA320PAP3MCPProfile : public PAP3MCPAircraftProfile {
 
     private:
         const bool stockA333;
+        bool lastCoarseStep = false;
 };
 
 class LaminarA333PAP3MCPProfile final : public FAA320PAP3MCPProfile {
