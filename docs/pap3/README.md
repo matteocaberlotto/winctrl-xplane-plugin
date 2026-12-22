@@ -9,6 +9,7 @@ These are proposed functional contracts for review by the contributor and upstre
 | Aircraft | Specification | Implementation status |
 | --- | --- | --- |
 | Laminar Boeing 737-800 | [Mapping](profiles/laminar-737-800.md) | Correction of existing profile |
+| Laminar Airbus A330-300 | [Mapping](profiles/laminar-a333.md) | Hardware validation pending |
 | FA A320 | [Mapping](profiles/fa-a320.md) | New profile |
 | Laminar Cirrus SR22 | [Mapping](profiles/laminar-sr22.md) | New profile |
 | Laminar C172SP G1000 | [Mapping](profiles/laminar-c172-g1000.md) | New profile |
@@ -36,7 +37,7 @@ For output and switch tables, the same namespace rule applies; the CSV records i
 
 A reviewer should first decide whether the expected behavior in a table is correct for that aircraft. Then verify identifier spelling, type, units, semantics, code implementation, and hardware behavior separately. If a binding is wrong, correct the specification and implementation together. Record exceptions and intentional PAP3 label repurposing.
 
-Each profile specifies the source archive, source-relative path, line ranges and SHA-256 of the source file reviewed. Lines may shift after formatting or merging. The reviewed snapshots are the delivered archives of 17 December 2026, not a fresh clone of the contributor's current develop branch; compare with the current branch before submitting. No code change is included.
+The A333 entry refers to the current shared source. Earlier profiles retain their historical snapshots. Each earlier profile specifies the source archive, source-relative path, line ranges and SHA-256 of the source file reviewed. Lines may shift after formatting or merging. The reviewed snapshots are the delivered archives of 17 December 2026, not a fresh clone of the contributor's current develop branch; compare with the current branch before submitting. No code change is included.
 
 ## External references
 
