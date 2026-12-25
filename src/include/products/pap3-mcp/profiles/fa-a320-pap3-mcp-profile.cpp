@@ -102,13 +102,11 @@ FAA320PAP3MCPProfile::FAA320PAP3MCPProfile(ProductPAP3MCP *product, Aircraft air
         led("laminar/A333/annun/autopilot/appr_mode", PAP3MCPLed::APP);
     }
     led("sim/cockpit2/autopilot/fms_vnav", PAP3MCPLed::VNAV);
-    if (!stockA333) led(trkRef, PAP3MCPLed::CWS_A);
     led("sim/cockpit2/autopilot/flight_director_command_bars_pilot", PAP3MCPLed::MA_CAPT);
     led("sim/cockpit2/autopilot/flight_director_command_bars_copilot", PAP3MCPLed::MA_FO);
 
-    monitor(speedWindow, [product, showN1 = !stockA333](bool selected) {
+    monitor(speedWindow, [product](bool selected) {
         product->setLedBrightness(PAP3MCPLed::SPEED, selected ? 1 : 0);
-        if (showN1) product->setLedBrightness(PAP3MCPLed::N1, selected ? 0 : 1);
     });
     if (refs->exists(navDot)) {
         monitor(navDot, [product](bool managed) {
@@ -154,9 +152,8 @@ const std::vector<std::string> &FAA320PAP3MCPProfile::displayDatarefs() const {
 }
 
 const std::unordered_map<uint16_t, PAP3MCPButtonDef> &FAA320PAP3MCPProfile::buttonDefs() const {
-    // Reuse the FlightGear Airbus mapping: N1 = managed speed, SPEED = selected.
+    // Both Airbus profiles leave N1, CWS A/B and ALT INTV unassigned.
     static const std::unordered_map<uint16_t, PAP3MCPButtonDef> buttons = {
-        {0, {"N1 / managed SPD", "laminar/A333/autopilot/speed_knob_push"}},
         {1, {"SPEED / selected SPD", "laminar/A333/autopilot/speed_knob_pull"}},
         {2, {"VNAV / managed ALT", "laminar/A333/autopilot/altitude_knob_push"}},
         {3, {"LVL CHG / selected ALT", "laminar/A333/autopilot/altitude_knob_pull"}},
@@ -164,15 +161,12 @@ const std::unordered_map<uint16_t, PAP3MCPButtonDef> &FAA320PAP3MCPProfile::butt
         {5, {"LNAV / managed HDG", "laminar/A333/autopilot/heading_knob_push"}},
         {6, {"VOR LOC", "sim/autopilot/NAV"}},
         {7, {"APP", "sim/autopilot/approach"}},
-        {8, {"ALT HLD / managed ALT", "laminar/A333/autopilot/altitude_knob_push"}},
+        {8, {"ALT HLD / level off", "sim/autopilot/altitude_hold"}},
         {9, {"V/S / selected V/S", "laminar/A333/autopilot/vertical_knob_pull"}},
         {10, {"CMD A / AP1", "sim/autopilot/servos_toggle"}},
-        {11, {"CWS A / TRK FPA", "sim/autopilot/trkfpa"}},
         {12, {"CMD B / AP2", "sim/autopilot/servos2_toggle"}},
-        {13, {"CWS B / level off", "laminar/A333/autopilot/vertical_knob_push"}},
         {14, {"C/O", "sim/autopilot/knots_mach_toggle"}},
-        {15, {"SPD INTV", "laminar/A333/autopilot/speed_knob_push"}},
-        {16, {"ALT INTV / EXPED", "laminar/A333/autopilot/exped_push"}},
+        {15, {"SPD INTV / managed-selected", speedWindow}},
         {19, {"SPD DEC", "sim/autopilot/airspeed_down"}},
         {20, {"SPD INC", "sim/autopilot/airspeed_up"}},
         {21, {"HDG DEC", "sim/autopilot/heading_down"}},
@@ -182,19 +176,7 @@ const std::unordered_map<uint16_t, PAP3MCPButtonDef> &FAA320PAP3MCPProfile::butt
         {38, {"VS DEC", "sim/autopilot/vertical_speed_down"}},
         {39, {"VS INC", "sim/autopilot/vertical_speed_up"}}
     };
-    if (!stockA333) return buttons;
-    static const auto laminarButtons = [] {
-        auto result = buttons;
-        result.at(8) = {"ALT HLD / level off", "sim/autopilot/altitude_hold"};
-        result.at(15) = {"SPD INTV / managed-selected", speedWindow};
-        // No equivalent on the stock Airbus FCU.
-        result.erase(0);  // N1
-        result.erase(11); // CWS A
-        result.erase(13); // CWS B
-        result.erase(16); // ALT INTV
-        return result;
-    }();
-    return laminarButtons;
+    return buttons;
 }
 
 const std::vector<PAP3MCPEncoderDef> &FAA320PAP3MCPProfile::encoderDefs() const {
@@ -232,7 +214,7 @@ void FAA320PAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
 void FAA320PAP3MCPProfile::buttonPressed(const PAP3MCPButtonDef *button, XPLMCommandPhase phase) {
     if (!button || phase != xplm_CommandBegin || button->dataref.empty()) return;
     auto refs = Dataref::getInstance();
-    if (stockA333 && button->dataref == speedWindow) {
+    if (button->dataref == speedWindow) {
         // Use the same live window flag as the Laminar FCU, including mouse changes.
         if (refs->exists(speedWindow)) {
             execute(refs->get<bool>(speedWindow) ? "laminar/A333/autopilot/speed_knob_push"
@@ -274,8 +256,8 @@ void FAA320PAP3MCPProfile::handleSwitchChanged(uint8_t byteOffset, uint8_t bitMa
     } else if (byteOffset == 0x04 && bitMask == 0x20) {
         execute(state ? "sim/autopilot/fdir2_command_bars_on" : "sim/autopilot/fdir2_command_bars_off");
     } else if (state && byteOffset == 0x05 && bitMask == 0x01) {
-        // Same physical down line validated on Matteo's PAP3 with the 737.
-        execute("laminar/A333/buttons/capt_sidestick_pb");
+        // Only the DOWN edge disconnects. Never toggle a servo on release.
+        execute(stockA333 ? "sim/autopilot/servos_off_any" : "laminar/A333/buttons/capt_sidestick_pb");
     } else if (state && byteOffset == 0x06 && (bitMask == 0x01 || bitMask == 0x02)) {
         // Magnetic/maintained switch: use the same state test as FA's FCU.
         auto refs = Dataref::getInstance();
