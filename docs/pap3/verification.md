@@ -7,6 +7,7 @@ The contributor physically tested the six aircraft and reported successful funct
 | Aircraft | Functional report | Mapping-by-mapping review |
 | --- | --- | --- |
 | 737 | Successful after LED, switches, FO CRS and F/D corrections | Pending |
+| Laminar A330 | Check both speed modes and ALT HLD. Test bar DOWN once each with AP1, AP2 and neither engaged. UP must never engage either AP. |
 | FA A320 | Successful after A/T disarm fix; CRS intentionally absent | Pending |
 | SR22 | Successful; CRS1 specifically confirmed | Pending |
 | C172 G1000 | Successful first iteration | Pending |
@@ -44,7 +45,8 @@ For each output test three cases where applicable: inactive, armed, active/captu
 | Aircraft | Cases requiring focused verification |
 | --- | --- |
 | 737 | N1 vs VNAV FMS command; right CRS; primary/alternate LED references; each F/D switch; A/T arm/disarm including after cockpit action; bar up/down; backlight index 15; Mach/C/O omission |
-| FA A320 | Managed vs selected speed/heading/altitude; AP1 and AP2 independent; A/THR off/armed/active; TRK/FPA vs HDG/VS commands and display; LOC/APP; EXPED/level-off; altitude-mode values; no CRS |
+| Laminar A330 | Check both speed modes and ALT HLD. Test bar DOWN once each with AP1, AP2 and neither engaged. UP must never engage either AP. |
+| FA A320 | Managed vs selected speed/heading/altitude; AP1 and AP2 independent; A/THR off/armed/active; TRK/FPA vs HDG/VS commands and display; LOC/APP; ALT HLD and SPD INTV, inactive N1, CWS A/B and ALT INTV, sidestick disconnect; altitude-mode values; no CRS |
 | SR22 | NAV1/NAV2 indication and GPS selection; FD switch; FLC, VNAV, NAV/APP capture; AP disengage |
 | C172 G1000 | Same independent tests as SR22 (do not reuse aircraft result); verify ACF discrimination from analog |
 | C172 analog | ALT knob only in hold; VS knob only in VS; both OBS; NAV/GPSS/APP; REV omission; no speed/FLC; AP disengage |
