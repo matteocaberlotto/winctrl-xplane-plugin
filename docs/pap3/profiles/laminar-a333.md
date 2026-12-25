@@ -1,4 +1,4 @@
-# Laminar Airbus A330-300 — PAP3 alpha 3
+# Laminar Airbus A330-300 — PAP3 alpha 4
 
 Install the source files over the repository root on `feature/laminar-A330`, rebuild WINCTRL and replace the installed plugin binary with X-Plane closed. Keep SimAppPro closed and remove duplicate joystick bindings. Load the stock aircraft with engines running. Check Log.txt for `[PAP3 Laminar A333] Profile active`.
 
@@ -6,26 +6,28 @@ Install the source files over the repository root on `feature/laminar-A330`, reb
 
 The normalized aircraft path must end in `/laminar research/airbus a330-300/a330.acf`. The plugin selects this profile before FA. The stock path avoids claiming other aircraft that expose A333 datarefs.
 
-Shared implementation in `src/include/products/pap3-mcp/profiles/fa-a320-pap3-mcp-profile.cpp`, SHA-256 `18c8966192668841093fbc304a090cb5252aea871390b4a51accd9a829d1dbb9`. The [FA mapping tables](fa-a320.md) define the shared physical controls, indices, window flags and LED proxies. The following table covers A333 overrides and the vertical controls. Historical FA line references belong to the FA snapshot.
+Shared implementation in `src/include/products/pap3-mcp/profiles/fa-a320-pap3-mcp-profile.cpp`, SHA-256 `7a395503496c121ff97ff56988aae3e2c5d74b60eb09563f31b1993100dcbf20`. The [FA mapping tables](fa-a320.md) define the shared physical controls, indices, window flags and LED proxies. The following table covers A333 overrides and the vertical controls. Historical FA line references belong to the FA snapshot.
 
 | Item | A333 behavior |
 | --- | --- |
 | HDG / TRK | `sim/cockpit/autopilot/heading_mag` in degrees |
 | ALT | `sim/cockpit/autopilot/altitude` in feet |
 | V/S | `sim/cockpit/autopilot/vertical_velocity` in ft/min. TRK/FPA uses the shared FPA path. |
-| ALT INTV (16) | Read `sim/aircraft/autopilot/alt_step_ft` per press. From 100 ft send `laminar/A333/autopilot/alt_step_right` for 1000 ft. From 1000 ft send `laminar/A333/autopilot/alt_step_left` for 100 ft. If the readback is missing or invalid, alternate from the last command, initially assuming 100 ft. A missing command leaves the vertical mode untouched. |
+| N1 (0), CWS A/B (11/13), ALT INTV (16) | Unassigned. Their LEDs remain off. Use the cockpit for 100/1000 ft and TRK/FPA selection. |
+| SPEED (1) | Pull the speed knob for selected speed. SPEED follows the speed window. |
+| SPD INTV (15) | Read `sim/cockpit2/autopilot/vnav_speed_window_open` on each press. Open sends `laminar/A333/autopilot/speed_knob_push` for managed speed. Closed sends `laminar/A333/autopilot/speed_knob_pull` for selected speed. No command if unavailable. |
 | ALT HLD (8) | `sim/autopilot/altitude_hold` for immediate altitude hold. |
 | VNAV (2) / LVL CHG (3) | Managed ALT push / selected ALT pull. |
-| V/S (9) / CWS B (13) | Vertical knob pull / push for level-off. |
+| V/S (9) | Pull the vertical knob. The wheel follows V/S or FPA as selected in the cockpit. |
 | CMD A/B, A/T, LOC, APP | Float annunciators under `laminar/A333/annun/autopilot/` named `ap1_mode`, `ap2_mode`, `a_thr_mode`, `loc_mode`, `appr_mode`. On above 0.001. |
 | Maintained A/T | Compare the requested position with the A/THR lamp before toggling. The spring-return version sends one toggle per press. |
 
 ## Simulator checks
 
 1. Confirm power and ALT. Turn SPD, HDG, ALT and V/S in both directions. Check cockpit-to-panel changes too. Both CRS windows stay blank.
-2. Check N1/SPEED and LNAV/HDG SEL in managed and selected modes. Closed windows show dashes. Test C/O and CWS A (TRK/FPA), then the vertical wheel and CWS B (level off).
+2. Test SPEED and SPD INTV in both directions. Change the mode in the cockpit and repeat. Check C/O, LNAV and HDG SEL. Select TRK/FPA with the mouse and check the vertical wheel.
 3. Compare FD, AP1/2, A/THR, LOC and APP lights with the cockpit. Verify AP disconnect and the menu brightness override.
 4. Switch to FA A320 and back. Check the activation log and repeat ALT.
-5. In V/S, press ALT INTV twice. Verify the outer selector alternates without ALT capture or a target change. Check one ALT detent after each press. Change the step with the mouse and repeat. Test ALT HLD separately for immediate level-off. EXPED is unassigned on the A333.
+5. During V/S, press ALT INTV, N1 and both CWS buttons. Verify no change in guidance or altitude step. Test ALT HLD separately for immediate level-off. Verify VNAV and LVL CHG still request managed and open climb/descent.
 
 Reference for the stock commands and targets is `src/include/products/fcu-efis/profiles/laminar-a333-fcu-efis-profile.cpp`. Simulator and physical hardware results are pending. The initial brightness is fixed at 180 when powered.

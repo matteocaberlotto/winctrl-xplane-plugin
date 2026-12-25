@@ -102,13 +102,13 @@ FAA320PAP3MCPProfile::FAA320PAP3MCPProfile(ProductPAP3MCP *product, Aircraft air
         led("laminar/A333/annun/autopilot/appr_mode", PAP3MCPLed::APP);
     }
     led("sim/cockpit2/autopilot/fms_vnav", PAP3MCPLed::VNAV);
-    led(trkRef, PAP3MCPLed::CWS_A);
+    if (!stockA333) led(trkRef, PAP3MCPLed::CWS_A);
     led("sim/cockpit2/autopilot/flight_director_command_bars_pilot", PAP3MCPLed::MA_CAPT);
     led("sim/cockpit2/autopilot/flight_director_command_bars_copilot", PAP3MCPLed::MA_FO);
 
-    monitor(speedWindow, [product](bool selected) {
+    monitor(speedWindow, [product, showN1 = !stockA333](bool selected) {
         product->setLedBrightness(PAP3MCPLed::SPEED, selected ? 1 : 0);
-        product->setLedBrightness(PAP3MCPLed::N1, selected ? 0 : 1);
+        if (showN1) product->setLedBrightness(PAP3MCPLed::N1, selected ? 0 : 1);
     });
     if (refs->exists(navDot)) {
         monitor(navDot, [product](bool managed) {
@@ -186,7 +186,12 @@ const std::unordered_map<uint16_t, PAP3MCPButtonDef> &FAA320PAP3MCPProfile::butt
     static const auto laminarButtons = [] {
         auto result = buttons;
         result.at(8) = {"ALT HLD / level off", "sim/autopilot/altitude_hold"};
-        result.at(16) = {"ALT INTV / 100-1000 ft", "sim/aircraft/autopilot/alt_step_ft"};
+        result.at(15) = {"SPD INTV / managed-selected", speedWindow};
+        // No equivalent on the stock Airbus FCU.
+        result.erase(0);  // N1
+        result.erase(11); // CWS A
+        result.erase(13); // CWS B
+        result.erase(16); // ALT INTV
         return result;
     }();
     return laminarButtons;
@@ -227,18 +232,11 @@ void FAA320PAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
 void FAA320PAP3MCPProfile::buttonPressed(const PAP3MCPButtonDef *button, XPLMCommandPhase phase) {
     if (!button || phase != xplm_CommandBegin || button->dataref.empty()) return;
     auto refs = Dataref::getInstance();
-    if (stockA333 && button->dataref == "sim/aircraft/autopilot/alt_step_ft") {
-        // Read the selector on each press, including changes made in the cockpit.
-        const auto *step = button->dataref.c_str();
-        const float feet = refs->exists(step) ? refs->get<float>(step) : 0.0f;
-        const bool coarse = feet == 1000.0f ? true : (feet == 100.0f ? false : lastCoarseStep);
-        const char *command = coarse ? "laminar/A333/autopilot/alt_step_left"
-                                     : "laminar/A333/autopilot/alt_step_right";
-        if (auto handle = XPLMFindCommand(command)) {
-            XPLMCommandOnce(handle);
-            lastCoarseStep = !coarse;
-        } else {
-            XPLMDebugString("[PAP3 Laminar A333] ALT INTV step command unavailable\n");
+    if (stockA333 && button->dataref == speedWindow) {
+        // Use the same live window flag as the Laminar FCU, including mouse changes.
+        if (refs->exists(speedWindow)) {
+            execute(refs->get<bool>(speedWindow) ? "laminar/A333/autopilot/speed_knob_push"
+                                                 : "laminar/A333/autopilot/speed_knob_pull");
         }
         return;
     }
