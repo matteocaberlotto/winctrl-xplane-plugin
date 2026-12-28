@@ -1,4 +1,4 @@
-# Laminar MD-82 — PAP3 alpha 2
+# Laminar MD-82 — PAP3 alpha 3
 
 Pending cockpit validation. Requires the standard Laminar Research folder and MD-82 in the aircraft path. Power follows the autopilot bus. No mode buttons, switches or mode LEDs yet.
 
@@ -26,4 +26,4 @@ Pending cockpit validation. Requires the standard Laminar Research folder and MD
 
 ## PAP3 button pulses (decrease / increase)
 
-CAPT CRS 17/18, IAS 19/20, HDG 21/22, ALT 23/24, FO CRS 25/26, VS 38/39. Only the leading edge issues a command. HDG uses heading_copilot_down/up when source 1 is active.
+CAPT CRS 17/18, IAS 19/20, HDG 21/22, ALT 23/24, FO CRS 25/26, VS 38/39. Only the leading edge issues a command. HDG writes the selected heading dial once per input batch, one degree per detent. Source 1 selects the copilot dial. Commands are fallback only.

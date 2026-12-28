@@ -3,7 +3,7 @@
 
 #include "pap3-mcp-aircraft-profile.h"
 
-#include <map>
+#include <atomic>
 #include <string>
 #include <vector>
 
@@ -11,6 +11,7 @@ class LaminarMD82PAP3MCPProfile : public PAP3MCPAircraftProfile {
     public:
         LaminarMD82PAP3MCPProfile(ProductPAP3MCP *product);
 
+        ~LaminarMD82PAP3MCPProfile() override;
         static bool IsEligible();
 
         // Override base class methods
@@ -22,6 +23,9 @@ class LaminarMD82PAP3MCPProfile : public PAP3MCPAircraftProfile {
         void encoderRotated(const PAP3MCPEncoderDef *encoder, int8_t delta) override;
 
     private:
+        std::atomic<int> headingSteps{0};
+        int logBudget = 6;
+        static float processHeading(float, float, int, void *);
         void updateBrightness(bool powered);
 };
 #endif

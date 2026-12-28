@@ -5,6 +5,9 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <cstdio>
+#include <XPLMProcessing.h>
+#include <XPLMDataAccess.h>
 #include <XPLMPlanes.h>
 #include <XPLMUtilities.h>
 
@@ -41,13 +44,51 @@ bool LaminarMD82PAP3MCPProfile::IsEligible() {
 
 LaminarMD82PAP3MCPProfile::LaminarMD82PAP3MCPProfile(ProductPAP3MCP *product)
     : PAP3MCPAircraftProfile(product) {
-    XPLMDebugString("[PAP3 Laminar MD-82] Profile active\n");
+    XPLMDebugString("[PAP3 Laminar MD-82] Alpha 3 active\n");
     auto refs = Dataref::getInstance();
     product->setAllLedsEnabled(false);
     refs->monitorExistingDataref<bool>(power, [this](bool on) {
         updateBrightness(on);
     }, this);
     updateBrightness(refs->get<bool>(power));
+    XPLMRegisterFlightLoopCallback(processHeading, -1, this);
+}
+
+LaminarMD82PAP3MCPProfile::~LaminarMD82PAP3MCPProfile() {
+    XPLMUnregisterFlightLoopCallback(processHeading, this);
+}
+
+// Consume HID pulses on the simulator thread. Never reassert a rejected target.
+float LaminarMD82PAP3MCPProfile::processHeading(float, float, int, void *context) {
+    auto &profile = *static_cast<LaminarMD82PAP3MCPProfile *>(context);
+    const int steps = profile.headingSteps.exchange(0);
+    if (!steps) return -1;
+    auto refs = Dataref::getInstance();
+    const bool copilot = refs->get<int>(apSource) == 1;
+    const auto dial = XPLMFindDataRef(copilot ? hdg2 : hdg);
+    if (dial && XPLMCanWriteDataRef(dial)) {
+        const float before = XPLMGetDataf(dial);
+        const int target = angle(before + steps);
+        XPLMSetDataf(dial, static_cast<float>(target));
+        if (profile.logBudget > 0) {
+            --profile.logBudget;
+            char msg[160];
+            std::snprintf(msg, sizeof(msg),
+                "[PAP3 MD82 HDG] %s before=%.1f steps=%d target=%d immediate=%.1f\n",
+                copilot ? "FO" : "CAPT", before, steps, target, XPLMGetDataf(dial));
+            XPLMDebugString(msg);
+        }
+    } else {
+        if (profile.logBudget > 0) {
+            --profile.logBudget;
+            XPLMDebugString("[PAP3 MD82 HDG] Dial unavailable, using commands\n");
+        }
+        const char *cmd = copilot
+            ? (steps > 0 ? "sim/autopilot/heading_copilot_up" : "sim/autopilot/heading_copilot_down")
+            : (steps > 0 ? "sim/autopilot/heading_up" : "sim/autopilot/heading_down");
+        for (int i = 0; i < std::abs(steps); ++i) refs->executeCommand(cmd);
+    }
+    return -1;
 }
 
 void LaminarMD82PAP3MCPProfile::updateBrightness(bool powered) {
@@ -111,10 +152,8 @@ void LaminarMD82PAP3MCPProfile::buttonPressed(const PAP3MCPButtonDef *button, XP
     if (!button || phase != xplm_CommandBegin || button->dataref.empty()) return;
     auto refs = Dataref::getInstance();
     const auto &command = button->dataref;
-    if ((command == "sim/autopilot/heading_up" || command == "sim/autopilot/heading_down")
-        && refs->get<int>(apSource) == 1) {
-        refs->executeCommand(command == "sim/autopilot/heading_up"
-            ? "sim/autopilot/heading_copilot_up" : "sim/autopilot/heading_copilot_down");
+    if (command == "sim/autopilot/heading_up" || command == "sim/autopilot/heading_down") {
+        headingSteps.fetch_add(command == "sim/autopilot/heading_up" ? 1 : -1);
         return;
     }
     refs->executeCommand(command.c_str());
