@@ -8,6 +8,7 @@
 #include "profiles/aerobask-falcon8x-pap3-mcp-profile.h"
 #include "profiles/aerobask-phenom-pap3-mcp-profile.h"
 #include "profiles/b58-pap3-mcp-profile.h"
+#include "profiles/aerobask-dr401-pap3-mcp-profile.h"
 #include "profiles/laminar-sr22-pap3-mcp-profile.h"
 #include "profiles/laminar-c172-g1000-pap3-mcp-profile.h"
 #include "profiles/laminar-c172-analog-pap3-mcp-profile.h"
@@ -122,6 +123,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (LaminarCitationXPAP3MCPProfile::IsEligible()) {
         profile = new LaminarCitationXPAP3MCPProfile(this);
+        profileReady = true;
+    } else if (AerobaskDR401PAP3MCPProfile::IsEligible()) {
+        profile = new AerobaskDR401PAP3MCPProfile(this);
         profileReady = true;
     } else if (LaminarSR22PAP3MCPProfile::IsEligible()) {
         profile = new LaminarSR22PAP3MCPProfile(this);
