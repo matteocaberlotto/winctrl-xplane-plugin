@@ -63,7 +63,20 @@ const std::vector<std::string> &LaminarMD82PAP3MCPProfile::displayDatarefs() con
 }
 
 const std::unordered_map<uint16_t, PAP3MCPButtonDef> &LaminarMD82PAP3MCPProfile::buttonDefs() const {
-    static const std::unordered_map<uint16_t, PAP3MCPButtonDef> buttons;
+    static const std::unordered_map<uint16_t, PAP3MCPButtonDef> buttons = {
+        {17, {"CRS CAPT DEC", "sim/radios/obs_HSI_down"}},
+        {18, {"CRS CAPT INC", "sim/radios/obs_HSI_up"}},
+        {19, {"IAS DEC", "sim/autopilot/airspeed_down"}},
+        {20, {"IAS INC", "sim/autopilot/airspeed_up"}},
+        {21, {"HDG DEC", "sim/autopilot/heading_down"}},
+        {22, {"HDG INC", "sim/autopilot/heading_up"}},
+        {23, {"ALT DEC", "sim/autopilot/altitude_down"}},
+        {24, {"ALT INC", "sim/autopilot/altitude_up"}},
+        {25, {"CRS FO DEC", "sim/radios/copilot_obs_HSI_down"}},
+        {26, {"CRS FO INC", "sim/radios/copilot_obs_HSI_up"}},
+        {38, {"VS DEC", "sim/autopilot/vertical_speed_down"}},
+        {39, {"VS INC", "sim/autopilot/vertical_speed_up"}}
+    };
     return buttons;
 }
 
@@ -94,9 +107,22 @@ void LaminarMD82PAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
     data.showCourse = true;
 }
 
+void LaminarMD82PAP3MCPProfile::buttonPressed(const PAP3MCPButtonDef *button, XPLMCommandPhase phase) {
+    if (!button || phase != xplm_CommandBegin || button->dataref.empty()) return;
+    auto refs = Dataref::getInstance();
+    const auto &command = button->dataref;
+    if ((command == "sim/autopilot/heading_up" || command == "sim/autopilot/heading_down")
+        && refs->get<int>(apSource) == 1) {
+        refs->executeCommand(command == "sim/autopilot/heading_up"
+            ? "sim/autopilot/heading_copilot_up" : "sim/autopilot/heading_copilot_down");
+        return;
+    }
+    refs->executeCommand(command.c_str());
+}
+
 void LaminarMD82PAP3MCPProfile::encoderRotated(const PAP3MCPEncoderDef *encoder, int8_t delta) {
     if (!encoder || !delta) return;
-    const auto &command = delta > 0 ? encoder->incCmd : encoder->decCmd;
+    PAP3MCPButtonDef button{encoder->name, delta > 0 ? encoder->incCmd : encoder->decCmd};
     for (int i = 0; i < std::abs(static_cast<int>(delta)); ++i)
-        Dataref::getInstance()->executeCommand(command.c_str());
+        buttonPressed(&button, xplm_CommandBegin);
 }

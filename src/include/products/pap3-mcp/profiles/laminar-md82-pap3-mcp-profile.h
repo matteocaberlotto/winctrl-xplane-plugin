@@ -18,7 +18,7 @@ class LaminarMD82PAP3MCPProfile : public PAP3MCPAircraftProfile {
         const std::unordered_map<uint16_t, PAP3MCPButtonDef> &buttonDefs() const override;
         const std::vector<PAP3MCPEncoderDef> &encoderDefs() const override;
         void updateDisplayData(PAP3MCPDisplayData &data) override;
-        void buttonPressed(const PAP3MCPButtonDef *, XPLMCommandPhase) override {}
+        void buttonPressed(const PAP3MCPButtonDef *, XPLMCommandPhase) override;
         void encoderRotated(const PAP3MCPEncoderDef *encoder, int8_t delta) override;
 
     private:
