@@ -22,6 +22,7 @@
 #include "profiles/q4xp-pap3-mcp-profile.h"
 #include "profiles/dwsim-atr72-pap3-mcp-profile.h"
 #include "profiles/rotatemd80-pap3-mcp-profile.h"
+#include "profiles/laminar-md82-pap3-mcp-profile.h"
 #include "profiles/rotatemd11-pap3-mcp-profile.h"
 #include "profiles/sparky744-pap3-mcp-profile.h"
 #include "profiles/stratosphere77w-pap3-mcp-profile.h"
@@ -145,6 +146,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (RotateMD80PAP3MCPProfile::IsEligible()) {
         profile = new RotateMD80PAP3MCPProfile(this);
+        profileReady = true;
+    } else if (LaminarMD82PAP3MCPProfile::IsEligible()) {
+        profile = new LaminarMD82PAP3MCPProfile(this);
         profileReady = true;
     } else if (TolissPAP3MCPProfile::IsEligible()) {
         profile = new TolissPAP3MCPProfile(this);
