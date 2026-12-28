@@ -5,13 +5,16 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
-#include <cstdio>
 #include <XPLMProcessing.h>
 #include <XPLMDataAccess.h>
 #include <XPLMPlanes.h>
 #include <XPLMUtilities.h>
 
 namespace {
+constexpr const char *atSwitch = "laminar/md82/autopilot/autothrottle_switch";
+constexpr const char *atToggle = "laminar/md82cmd/autopilot/autothrottle_switch";
+constexpr const char *servos = "sim/cockpit2/autopilot/servos_on";
+constexpr const char *apToggle = "laminar/md82cmd/autopilot/servos_toggle";
 constexpr const char *power = "sim/cockpit2/autopilot/autopilot_has_power";
 constexpr const char *apSource = "sim/cockpit2/autopilot/autopilot_source";
 constexpr const char *hdg2 = "sim/cockpit2/autopilot/heading_dial_deg_mag_copilot";
@@ -44,13 +47,48 @@ bool LaminarMD82PAP3MCPProfile::IsEligible() {
 
 LaminarMD82PAP3MCPProfile::LaminarMD82PAP3MCPProfile(ProductPAP3MCP *product)
     : PAP3MCPAircraftProfile(product) {
-    XPLMDebugString("[PAP3 Laminar MD-82] Alpha 6 active\n");
+    XPLMDebugString("[PAP3 Laminar MD-82] Alpha 8 active\n");
     auto refs = Dataref::getInstance();
     product->setAllLedsEnabled(false);
     refs->monitorExistingDataref<bool>(power, [this](bool on) {
         updateBrightness(on);
     }, this);
     updateBrightness(refs->get<bool>(power));
+
+    // Mode lamps follow the aircraft, including changes made with the mouse.
+    auto lamp = [this, refs, product](PAP3MCPLed led, const char *ref, int minimum = 1) {
+        auto apply = [product, led, minimum](int value) {
+            product->setLedBrightness(led, value >= minimum ? 1 : 0);
+        };
+        refs->monitorExistingDataref<int>(ref, apply, this);
+        apply(refs->get<int>(ref));
+    };
+    // Mirror the MD-82 cockpit switch, including mouse and disconnect changes.
+    constexpr const char *apSwitch = "laminar/md82/autopilot/autopilot_switch";
+    if (refs->exists(apSwitch)) {
+        auto showAP = [product](float value) {
+            product->setLedBrightness(PAP3MCPLed::CMD_A, value > 0.5f ? 1 : 0);
+        };
+        refs->monitorExistingDataref<float>(apSwitch, showAP, this);
+        showAP(refs->get<float>(apSwitch));
+    } else {
+        lamp(PAP3MCPLed::CMD_A, servos);
+    }
+    lamp(PAP3MCPLed::HDG_SEL, "sim/cockpit2/autopilot/heading_status");
+    lamp(PAP3MCPLed::ALT_HLD, "sim/cockpit2/autopilot/altitude_hold_status", 2);
+    lamp(PAP3MCPLed::VS, "sim/cockpit2/autopilot/vvi_status");
+    lamp(PAP3MCPLed::VNAV, "sim/cockpit2/autopilot/vnav_status");
+    lamp(PAP3MCPLed::LNAV, "sim/cockpit2/autopilot/gpss_status");
+    lamp(PAP3MCPLed::VORLOC, "sim/cockpit2/autopilot/nav_status");
+    lamp(PAP3MCPLed::APP, "sim/cockpit2/autopilot/approach_status");
+    lamp(PAP3MCPLed::SPEED, "sim/cockpit2/autopilot/speed_status");
+    lamp(PAP3MCPLed::MA_CAPT, "sim/cockpit2/autopilot/flight_director_command_bars_pilot");
+    lamp(PAP3MCPLed::MA_FO, "sim/cockpit2/autopilot/flight_director_command_bars_copilot");
+    auto showAT = [product](float value) {
+        product->setLedBrightness(PAP3MCPLed::AT_ARM, value > 0.5f ? 1 : 0);
+    };
+    refs->monitorExistingDataref<float>(atSwitch, showAT, this);
+    showAT(refs->get<float>(atSwitch));
     XPLMCreateFlightLoop_t params{};
     params.structSize = sizeof(params);
     params.phase = xplm_FlightLoop_Phase_AfterFlightModel;
@@ -67,29 +105,12 @@ LaminarMD82PAP3MCPProfile::~LaminarMD82PAP3MCPProfile() {
     if (held) XPLMCommandEnd(held);
 }
 
-void LaminarMD82PAP3MCPProfile::traceHeading(const char *phase) {
-    auto read = [](const char *name) {
-        auto ref = XPLMFindDataRef(name);
-        return ref ? XPLMGetDataf(ref) : -1.0f;
-    };
-    char msg[180];
-    std::snprintf(msg, sizeof(msg),
-        "[PAP3 MD82 HDG] A6 %s capt=%.2f fo=%.2f dial=%.2f\n",
-        phase, read(hdg), read(hdg2), read("laminar/md82/autopilot/heading_dial"));
-    XPLMDebugString(msg);
-}
-
 // Release after the physics pass, before the next frame can repeat the input.
 float LaminarMD82PAP3MCPProfile::releaseHeading(float, float, int, void *context) {
     auto &profile = *static_cast<LaminarMD82PAP3MCPProfile *>(context);
     if (profile.held) {
-        if (profile.trace) profile.traceHeading("held");
         XPLMCommandEnd(profile.held);
         profile.held = nullptr;
-        if (profile.trace) {
-            profile.traceHeading("released");
-            profile.settle = 3;
-        }
     }
     return -1;
 }
@@ -98,7 +119,6 @@ float LaminarMD82PAP3MCPProfile::processHeading(float, float, int, void *context
     auto &profile = *static_cast<LaminarMD82PAP3MCPProfile *>(context);
     // Fallback if the post-flight callback did not run.
     if (profile.held) return releaseHeading(0, 0, 0, context);
-    if (profile.settle && --profile.settle == 0) profile.traceHeading("settled");
 
     // One begin/end pair per detent, across the two phases of one frame.
     int pending = profile.headingSteps.load();
@@ -107,17 +127,11 @@ float LaminarMD82PAP3MCPProfile::processHeading(float, float, int, void *context
         if (!profile.headingSteps.compare_exchange_weak(pending, pending - direction)) continue;
         const bool up = direction > 0;
         auto cmd = XPLMFindCommand(up ? "sim/autopilot/heading_up" : "sim/autopilot/heading_down");
-        profile.settle = 0;
-        profile.trace = profile.logBudget > 0;
-        if (profile.trace) --profile.logBudget;
         if (!cmd) {
-            if (profile.trace) profile.traceHeading("command-missing");
             break;
         }
-        if (profile.trace) profile.traceHeading(up ? "before-up" : "before-down");
         profile.held = cmd;
         XPLMCommandBegin(cmd);
-        if (profile.trace) profile.traceHeading("begin");
         break;
     }
     return -1;
@@ -137,7 +151,18 @@ const std::vector<std::string> &LaminarMD82PAP3MCPProfile::displayDatarefs() con
 
 const std::unordered_map<uint16_t, PAP3MCPButtonDef> &LaminarMD82PAP3MCPProfile::buttonDefs() const {
     static const std::unordered_map<uint16_t, PAP3MCPButtonDef> buttons = {
+        {0, {"N1 / EPR", "sim/autopilot/autothrottle_n1epr"}},
+        {1, {"SPEED", "laminar/md82cmd/autopilot/ias_mach"}},
+        {2, {"VNAV", "laminar/md82cmd/autopilot/vnav"}},
         {4, {"HDG SEL", "laminar/md82cmd/autopilot/heading_dial_pull"}},
+        {5, {"LNAV", "sim/autopilot/gpss"}},
+        {6, {"VOR LOC", "sim/autopilot/NAV"}},
+        {7, {"APP", "sim/autopilot/approach"}},
+        {8, {"ALT HLD", "laminar/md82cmd/autopilot/alt_hold"}},
+        {9, {"V/S", "laminar/md82cmd/autopilot/vert_spd"}},
+        {10, {"CMD A", apToggle}},
+        {14, {"C/O", "sim/autopilot/knots_mach_toggle"}},
+        {16, {"ALT INTV", "laminar/md82cmd/autopilot/alt_dial_pull"}},
         {17, {"CRS CAPT DEC", "sim/radios/obs_HSI_down"}},
         {18, {"CRS CAPT INC", "sim/radios/obs_HSI_up"}},
         {19, {"IAS DEC", "sim/autopilot/airspeed_down"}},
@@ -197,4 +222,23 @@ void LaminarMD82PAP3MCPProfile::encoderRotated(const PAP3MCPEncoderDef *encoder,
     PAP3MCPButtonDef button{encoder->name, delta > 0 ? encoder->incCmd : encoder->decCmd};
     for (int i = 0; i < std::abs(static_cast<int>(delta)); ++i)
         buttonPressed(&button, xplm_CommandBegin);
+}
+
+bool LaminarMD82PAP3MCPProfile::handleMomentaryATPress() {
+    Dataref::getInstance()->executeCommand(atToggle);
+    return true;
+}
+
+void LaminarMD82PAP3MCPProfile::handleSwitchChanged(uint8_t offset, uint8_t mask, bool state) {
+    auto refs = Dataref::getInstance();
+    if (offset == 0x04 && mask == 0x08) {
+        refs->executeCommand(state ? "sim/autopilot/fdir_command_bars_on" : "sim/autopilot/fdir_command_bars_off");
+    } else if (offset == 0x04 && mask == 0x20) {
+        refs->executeCommand(state ? "sim/autopilot/fdir2_command_bars_on" : "sim/autopilot/fdir2_command_bars_off");
+    } else if (offset == 0x05 && mask == 0x01 && state) {
+        refs->executeCommand("sim/autopilot/servos_off_any");
+    } else if (offset == 0x06 && state && (mask == 1 || mask == 2)) {
+        if (refs->exists(atSwitch) && (refs->get<float>(atSwitch) > 0.5f) != (mask == 1))
+            refs->executeCommand(atToggle);
+    }
 }

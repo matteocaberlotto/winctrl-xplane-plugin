@@ -24,15 +24,14 @@ class LaminarMD82PAP3MCPProfile : public PAP3MCPAircraftProfile {
         void buttonPressed(const PAP3MCPButtonDef *, XPLMCommandPhase) override;
         void encoderRotated(const PAP3MCPEncoderDef *encoder, int8_t delta) override;
 
+        void handleSwitchChanged(uint8_t offset, uint8_t mask, bool state) override;
+        bool handleMomentaryATPress() override;
+
     private:
         std::atomic<int> headingSteps{0};
         XPLMCommandRef held = nullptr;
         XPLMFlightLoopID releaseLoop = nullptr;
         static float releaseHeading(float, float, int, void *);
-        void traceHeading(const char *phase);
-        int logBudget = 6;
-        bool trace = false;
-        int settle = 0;
         static float processHeading(float, float, int, void *);
         void updateBrightness(bool powered);
 };
