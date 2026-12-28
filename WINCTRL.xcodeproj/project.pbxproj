@@ -42,7 +42,21 @@
 		B5800000000000000000B0F1 /* b58-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FE /* b58-fcu-efis-profile.cpp */; };
 		B5800000000000000000B0F2 /* b58-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FE /* b58-fcu-efis-profile.cpp */; };
 		B5800000000000000000B0F3 /* b58-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */; };
+		3C21AAB667D9CAD51F5B4C70 /* fa-a320-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9870A0386B968E0F81D7998A /* fa-a320-pap3-mcp-profile.cpp */; };
+		22F6B39B15F0BE06092693CE /* laminar-c172-analog-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6096B9B43376654E6C8A51D5 /* laminar-c172-analog-pap3-mcp-profile.cpp */; };
+		9692B893D6A7FB2CD5EA612D /* laminar-c172-g1000-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8C7FD7931FE059100C96210D /* laminar-c172-g1000-pap3-mcp-profile.cpp */; };
+		7ACE9DCAAE520AD1EFDF9187 /* laminar-citation-x-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 79E4603B5926FBF43DD7AE83 /* laminar-citation-x-pap3-mcp-profile.cpp */; };
+		92BA0ABA4A300808CFBA676B /* laminar-g1000-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 44AE288ADE29285DE8595942 /* laminar-g1000-pap3-mcp-profile.cpp */; };
+		46F69B370C41337FA7E09261 /* laminar-md82-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3E20919AB76A2179AFAB715C /* laminar-md82-pap3-mcp-profile.cpp */; };
+		CB5901D4069DBB6F6B07B7C5 /* laminar-sr22-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7AACA20E12A2592FC6C25931 /* laminar-sr22-pap3-mcp-profile.cpp */; };
 		B5800000000000000000B0F4 /* b58-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */; };
+		6BC35467D5FCFF94FB521651 /* fa-a320-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9870A0386B968E0F81D7998A /* fa-a320-pap3-mcp-profile.cpp */; };
+		A98D7F42F557CFE188B0BA08 /* laminar-c172-analog-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6096B9B43376654E6C8A51D5 /* laminar-c172-analog-pap3-mcp-profile.cpp */; };
+		3DC868F4BB3B27DE6835365F /* laminar-c172-g1000-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8C7FD7931FE059100C96210D /* laminar-c172-g1000-pap3-mcp-profile.cpp */; };
+		9E298F6A81F7789499A0970E /* laminar-citation-x-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 79E4603B5926FBF43DD7AE83 /* laminar-citation-x-pap3-mcp-profile.cpp */; };
+		9FE449061074DEBF36004DEF /* laminar-g1000-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 44AE288ADE29285DE8595942 /* laminar-g1000-pap3-mcp-profile.cpp */; };
+		A40A14B4E221A1F103FB13B0 /* laminar-md82-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3E20919AB76A2179AFAB715C /* laminar-md82-pap3-mcp-profile.cpp */; };
+		4A0B5EABEE99D24B25DDC873 /* laminar-sr22-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7AACA20E12A2592FC6C25931 /* laminar-sr22-pap3-mcp-profile.cpp */; };
 		BAE14600000000000000B001 /* bae146-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BAE14600000000000000C0DE /* bae146-fmc-profile.cpp */; };
 		A3000000000000000000B001 /* assp-a300-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000C0DE /* assp-a300-fmc-profile.cpp */; };
 		A6500000000000000000B001 /* akd-glf650-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A6500000000000000000C0DE /* akd-glf650-fmc-profile.cpp */; };
@@ -410,8 +424,22 @@
 		AF9A28EC2FB71A19004849B1 /* pa28-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "pa28-fmc-profile.cpp"; sourceTree = "<group>"; };
 		AF9A28EF2FB71A19004849B1 /* pa28-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "pa28-fmc-profile.h"; sourceTree = "<group>"; };
 		B5800000000000000000A0FD /* b58-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "b58-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		26BDADA333BD73085CB7CD45 /* fa-a320-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "fa-a320-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		85493D4B477A77A2BF76C5E5 /* laminar-c172-analog-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-c172-analog-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		A136BED07D29CD6D1E243072 /* laminar-c172-g1000-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-c172-g1000-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		60411C0404C53E2C2C1F5120 /* laminar-citation-x-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-citation-x-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		15CC0527C7BDEA2D5171F9E8 /* laminar-g1000-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-g1000-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		04ABF1400070F2386250A422 /* laminar-md82-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-md82-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		CA92B2E6C6D5CBE2EFD72B43 /* laminar-sr22-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-sr22-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		B5800000000000000000A0FE /* b58-fcu-efis-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "b58-fcu-efis-profile.h"; sourceTree = "<group>"; };
 		B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "b58-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		9870A0386B968E0F81D7998A /* fa-a320-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "fa-a320-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		6096B9B43376654E6C8A51D5 /* laminar-c172-analog-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-c172-analog-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		8C7FD7931FE059100C96210D /* laminar-c172-g1000-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-c172-g1000-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		79E4603B5926FBF43DD7AE83 /* laminar-citation-x-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-citation-x-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		44AE288ADE29285DE8595942 /* laminar-g1000-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-g1000-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		3E20919AB76A2179AFAB715C /* laminar-md82-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-md82-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		7AACA20E12A2592FC6C25931 /* laminar-sr22-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-sr22-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		B5800000000000000000C0FE /* b58-fcu-efis-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "b58-fcu-efis-profile.cpp"; sourceTree = "<group>"; };
 		BAE14600000000000000A0DE /* bae146-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "bae146-fmc-profile.h"; sourceTree = "<group>"; };
 		A3000000000000000000A0DE /* assp-a300-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "assp-a300-fmc-profile.h"; sourceTree = "<group>"; };
@@ -1248,7 +1276,21 @@
 				1C9AB43D877449CEB6753E94 /* cl650-pap3-mcp-profile.h */,
 				E0C9F4F4F28542FEDE04C6EC /* cl650-pap3-mcp-profile.cpp */,
 				B5800000000000000000A0FD /* b58-pap3-mcp-profile.h */,
+				26BDADA333BD73085CB7CD45 /* fa-a320-pap3-mcp-profile.h */,
+				85493D4B477A77A2BF76C5E5 /* laminar-c172-analog-pap3-mcp-profile.h */,
+				A136BED07D29CD6D1E243072 /* laminar-c172-g1000-pap3-mcp-profile.h */,
+				60411C0404C53E2C2C1F5120 /* laminar-citation-x-pap3-mcp-profile.h */,
+				15CC0527C7BDEA2D5171F9E8 /* laminar-g1000-pap3-mcp-profile.h */,
+				04ABF1400070F2386250A422 /* laminar-md82-pap3-mcp-profile.h */,
+				CA92B2E6C6D5CBE2EFD72B43 /* laminar-sr22-pap3-mcp-profile.h */,
 				B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */,
+				9870A0386B968E0F81D7998A /* fa-a320-pap3-mcp-profile.cpp */,
+				6096B9B43376654E6C8A51D5 /* laminar-c172-analog-pap3-mcp-profile.cpp */,
+				8C7FD7931FE059100C96210D /* laminar-c172-g1000-pap3-mcp-profile.cpp */,
+				79E4603B5926FBF43DD7AE83 /* laminar-citation-x-pap3-mcp-profile.cpp */,
+				44AE288ADE29285DE8595942 /* laminar-g1000-pap3-mcp-profile.cpp */,
+				3E20919AB76A2179AFAB715C /* laminar-md82-pap3-mcp-profile.cpp */,
+				7AACA20E12A2592FC6C25931 /* laminar-sr22-pap3-mcp-profile.cpp */,
 				AEB00000000000000000002A /* aerobask-phenom-pap3-mcp-profile.h */,
 				F8A00000000000000000002A /* aerobask-falcon8x-pap3-mcp-profile.h */,
 				7154CE000000000000000005 /* tu-154-ce-pap3-mcp-profile.h */,
@@ -1542,6 +1584,13 @@
 				F662AA13304C339700FAC102 /* laminar-a333-ursa-minor-throttle-profile.cpp in Sources */,
 				F6C6E0342E8D5DAA00558F46 /* laminar-737-pap3-mcp-profile.cpp in Sources */,
 				B5800000000000000000B0F3 /* b58-pap3-mcp-profile.cpp in Sources */,
+				3C21AAB667D9CAD51F5B4C70 /* fa-a320-pap3-mcp-profile.cpp in Sources */,
+				22F6B39B15F0BE06092693CE /* laminar-c172-analog-pap3-mcp-profile.cpp in Sources */,
+				9692B893D6A7FB2CD5EA612D /* laminar-c172-g1000-pap3-mcp-profile.cpp in Sources */,
+				7ACE9DCAAE520AD1EFDF9187 /* laminar-citation-x-pap3-mcp-profile.cpp in Sources */,
+				92BA0ABA4A300808CFBA676B /* laminar-g1000-pap3-mcp-profile.cpp in Sources */,
+				46F69B370C41337FA7E09261 /* laminar-md82-pap3-mcp-profile.cpp in Sources */,
+				CB5901D4069DBB6F6B07B7C5 /* laminar-sr22-pap3-mcp-profile.cpp in Sources */,
 				AEB000000000000000000021 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */,
 				F8A000000000000000000021 /* aerobask-falcon8x-pap3-mcp-profile.cpp in Sources */,
 				7154CE000000000000000008 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */,
@@ -1827,6 +1876,13 @@
 				F603CF722FCDA132005DF928 /* product-rmp.cpp in Sources */,
 				F6C6E0312E8D5DAA00558F46 /* laminar-737-pap3-mcp-profile.cpp in Sources */,
 				B5800000000000000000B0F4 /* b58-pap3-mcp-profile.cpp in Sources */,
+				6BC35467D5FCFF94FB521651 /* fa-a320-pap3-mcp-profile.cpp in Sources */,
+				A98D7F42F557CFE188B0BA08 /* laminar-c172-analog-pap3-mcp-profile.cpp in Sources */,
+				3DC868F4BB3B27DE6835365F /* laminar-c172-g1000-pap3-mcp-profile.cpp in Sources */,
+				9E298F6A81F7789499A0970E /* laminar-citation-x-pap3-mcp-profile.cpp in Sources */,
+				9FE449061074DEBF36004DEF /* laminar-g1000-pap3-mcp-profile.cpp in Sources */,
+				A40A14B4E221A1F103FB13B0 /* laminar-md82-pap3-mcp-profile.cpp in Sources */,
+				4A0B5EABEE99D24B25DDC873 /* laminar-sr22-pap3-mcp-profile.cpp in Sources */,
 				AEB000000000000000000022 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */,
 				F8A000000000000000000022 /* aerobask-falcon8x-pap3-mcp-profile.cpp in Sources */,
 				7154CE000000000000000007 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */,
