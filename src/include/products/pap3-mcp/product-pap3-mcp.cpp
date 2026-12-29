@@ -23,6 +23,7 @@
 #include "profiles/q4xp-pap3-mcp-profile.h"
 #include "profiles/dwsim-atr72-pap3-mcp-profile.h"
 #include "profiles/rotatemd80-pap3-mcp-profile.h"
+#include "profiles/assp-a300-pap3-mcp-profile.h"
 #include "profiles/cremonasoft-a310-pap3-mcp-profile.h"
 #include "profiles/laminar-md82-pap3-mcp-profile.h"
 #include "profiles/rotatemd11-pap3-mcp-profile.h"
@@ -151,6 +152,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (RotateMD80PAP3MCPProfile::IsEligible()) {
         profile = new RotateMD80PAP3MCPProfile(this);
+        profileReady = true;
+    } else if (ASSPA300PAP3MCPProfile::IsEligible()) {
+        profile = new ASSPA300PAP3MCPProfile(this);
         profileReady = true;
     } else if (CremonaSoftA310PAP3MCPProfile::IsEligible()) {
         profile = new CremonaSoftA310PAP3MCPProfile(this);
