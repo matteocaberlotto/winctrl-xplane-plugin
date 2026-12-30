@@ -30,6 +30,11 @@ For linux, see the [Linux udev rules](#linux-udev-rules) section below to ensure
 - The plugin will automatically detect your WINCTRL devices.
 - There are no user-configurable settings at this time.
 
+### Partial PAP3 support
+
+- [ASSP A300 Classic](docs/pap3/profiles/assp-a300.md) supports selectors and annunciators. Use the cockpit to engage modes.
+- [CremonaSoft A310-304](docs/pap3/profiles/cremonasoft-a310.md) supports selectors and selected mode controls. Check the cockpit during speed and heading preselection.
+
 ### Compatibility Matrix
 
 The matrix below shows device and aircraft compatibility. Aircraft are listed vertically, devices horizontally.
@@ -61,7 +66,8 @@ The matrix below shows device and aircraft compatibility. Aircraft are listed ve
 | **Stratosphere Studios 777-300ER** | &check; | &check; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Airfoillabs King Air 350** | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Deanarica A220-300** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
-| **ASSP A300 Classic** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
+| **ASSP A300 Classic** | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
+| **CremonaSoft A310-304** | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
 | **AKD Studio GLF650** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **JustFlight PA-28** | &check; | &nbsp; | &nbsp; | &check; | &check; | &check; | &check; | &check; | &nbsp; | &check; | &check; | &check; |
 | **FlyJSim Q4XP** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |

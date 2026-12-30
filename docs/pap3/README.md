@@ -1,6 +1,6 @@
 # PAP3 aircraft binding specifications
 
-Status: draft v1 — 18 December 2026. Scope: X-Plane 12, WINCTRL PAP3 MCP.
+Draft updated 30 December 2026. Scope: X-Plane 12, WINCTRL PAP3 MCP.
 
 These are proposed functional contracts for review by the contributor and upstream maintainer. They state the expected input, output and adaptation rules explicitly, so a reviewer can challenge the mapping without reverse-engineering the C++ implementation. They were reconstructed from the latest delivered files, not written before implementation. Approval of the contract and independent review of the code are separate tasks. A working test is not evidence that every mapping is semantically correct.
 
@@ -15,6 +15,8 @@ These are proposed functional contracts for review by the contributor and upstre
 | Laminar C172SP G1000 | [Mapping](profiles/laminar-c172-g1000.md) | New profile |
 | Laminar C172SP analog | [Mapping](profiles/laminar-c172-analog.md) | New profile |
 | Laminar Citation X | [Mapping](profiles/laminar-citation-x.md) | New profile |
+| ASSP A300 Classic B2-200 | [Mapping](profiles/assp-a300.md) | Partial support, mode feedback only |
+| CremonaSoft A310-304 | [Mapping](profiles/cremonasoft-a310.md) | Partial support, preselection limitations |
 
 The two G1000 aircraft explicitly share the [G1000 mapping contract](profiles/laminar-g1000.md); their aircraft identification and physical test results stay separate.
 

@@ -2,7 +2,7 @@
 
 ## Scope
 
-Based on feature/cremonasoft-a310 at 573226d. Standard X-Plane bindings require in-simulator verification because the aircraft can override them. The aircraft-specific speed and heading encoders and HDG SEL pull retain their tested commands. ALT and V/S rotation retain the previously tested standard commands.
+Partial PAP3 support. Standard X-Plane bindings require in-simulator verification because the aircraft can override them. The aircraft-specific speed and heading encoders and HDG SEL pull retain their tested commands. ALT and V/S rotation retain the previously tested standard commands.
 
 ## Controls
 
@@ -47,7 +47,7 @@ N1, CWS A/B, SPD INTV and ALT INTV are deliberately unassigned. No verified equi
 
 ## Known limitations
 
-Before HDG SEL or during SPD PRESET the virtual windows may display values unavailable through the standard selectors. The hardware continues to show the simulator values. Turning a knob never forces mode engagement.
+Before HDG SEL is active, the PAP3 heading may stay fixed while the cockpit selector changes. After HDG SEL engages, the two displays can synchronize again. During SPD PRESET, check the cockpit for the preset speed. The PAP3 may still show the active target. Turning a knob never forces mode engagement.
 
 ## Single-session check
 

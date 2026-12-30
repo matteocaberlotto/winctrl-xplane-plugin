@@ -59,6 +59,7 @@ kingair350|Airfoillabs King Air 350
 a220|Deanarica A220-300
 bae146|JustFlight 146
 assp-a300|ASSP A300 Classic
+cremonasoft-a310|CremonaSoft A310-304
 akd-glf650|AKD Studio GLF650
 pa28|JustFlight PA-28
 q4xp|FlyJSim Q4XP
