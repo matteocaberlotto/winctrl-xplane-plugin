@@ -42,6 +42,7 @@
 		B5800000000000000000B0F1 /* b58-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FE /* b58-fcu-efis-profile.cpp */; };
 		B5800000000000000000B0F2 /* b58-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FE /* b58-fcu-efis-profile.cpp */; };
 		B5800000000000000000B0F3 /* b58-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */; };
+		50C744ED27F94258EF78DC61 /* xcrafts-free-ejets-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E83A6043469E69590CD0E05A /* xcrafts-free-ejets-pap3-mcp-profile.cpp */; };
 		4E533893BA73EA5E70921145 /* assp-a300-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A503721A90113C1700296B6A /* assp-a300-pap3-mcp-profile.cpp */; };
 		3FB1F44B07B36E10668D9238 /* cremonasoft-a310-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C2C07C71D87C8FDC9BB724C4 /* cremonasoft-a310-pap3-mcp-profile.cpp */; };
 		0EDC0957957B5EED23545D62 /* aerobask-dr401-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4E00EE0F4B7E9CEE0D96785F /* aerobask-dr401-pap3-mcp-profile.cpp */; };
@@ -53,6 +54,7 @@
 		46F69B370C41337FA7E09261 /* laminar-md82-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3E20919AB76A2179AFAB715C /* laminar-md82-pap3-mcp-profile.cpp */; };
 		CB5901D4069DBB6F6B07B7C5 /* laminar-sr22-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7AACA20E12A2592FC6C25931 /* laminar-sr22-pap3-mcp-profile.cpp */; };
 		B5800000000000000000B0F4 /* b58-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */; };
+		3182BD36E073A71C8B4ECCA4 /* xcrafts-free-ejets-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E83A6043469E69590CD0E05A /* xcrafts-free-ejets-pap3-mcp-profile.cpp */; };
 		D91102A861AC70410B80DB57 /* assp-a300-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A503721A90113C1700296B6A /* assp-a300-pap3-mcp-profile.cpp */; };
 		39EC034E8BC922AE1741F29F /* cremonasoft-a310-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C2C07C71D87C8FDC9BB724C4 /* cremonasoft-a310-pap3-mcp-profile.cpp */; };
 		F4DA3810841090CF1BF667C5 /* aerobask-dr401-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4E00EE0F4B7E9CEE0D96785F /* aerobask-dr401-pap3-mcp-profile.cpp */; };
@@ -430,6 +432,7 @@
 		AF9A28EC2FB71A19004849B1 /* pa28-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "pa28-fmc-profile.cpp"; sourceTree = "<group>"; };
 		AF9A28EF2FB71A19004849B1 /* pa28-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "pa28-fmc-profile.h"; sourceTree = "<group>"; };
 		B5800000000000000000A0FD /* b58-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "b58-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		AC5D2F37ADDC8D35A09BACC5 /* xcrafts-free-ejets-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "xcrafts-free-ejets-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		C4BF16C8D07ADDC5D3A03AD5 /* assp-a300-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "assp-a300-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		2DF5D6F9BAFB70564599D5FA /* cremonasoft-a310-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "cremonasoft-a310-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		9273687A204E98E8871CB79A /* aerobask-dr401-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-dr401-pap3-mcp-profile.h"; sourceTree = "<group>"; };
@@ -442,6 +445,7 @@
 		CA92B2E6C6D5CBE2EFD72B43 /* laminar-sr22-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-sr22-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		B5800000000000000000A0FE /* b58-fcu-efis-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "b58-fcu-efis-profile.h"; sourceTree = "<group>"; };
 		B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "b58-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		E83A6043469E69590CD0E05A /* xcrafts-free-ejets-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "xcrafts-free-ejets-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		A503721A90113C1700296B6A /* assp-a300-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "assp-a300-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		C2C07C71D87C8FDC9BB724C4 /* cremonasoft-a310-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "cremonasoft-a310-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		4E00EE0F4B7E9CEE0D96785F /* aerobask-dr401-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-dr401-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
@@ -1288,6 +1292,7 @@
 				1C9AB43D877449CEB6753E94 /* cl650-pap3-mcp-profile.h */,
 				E0C9F4F4F28542FEDE04C6EC /* cl650-pap3-mcp-profile.cpp */,
 				B5800000000000000000A0FD /* b58-pap3-mcp-profile.h */,
+				AC5D2F37ADDC8D35A09BACC5 /* xcrafts-free-ejets-pap3-mcp-profile.h */,
 				C4BF16C8D07ADDC5D3A03AD5 /* assp-a300-pap3-mcp-profile.h */,
 				2DF5D6F9BAFB70564599D5FA /* cremonasoft-a310-pap3-mcp-profile.h */,
 				9273687A204E98E8871CB79A /* aerobask-dr401-pap3-mcp-profile.h */,
@@ -1299,6 +1304,7 @@
 				04ABF1400070F2386250A422 /* laminar-md82-pap3-mcp-profile.h */,
 				CA92B2E6C6D5CBE2EFD72B43 /* laminar-sr22-pap3-mcp-profile.h */,
 				B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */,
+				E83A6043469E69590CD0E05A /* xcrafts-free-ejets-pap3-mcp-profile.cpp */,
 				A503721A90113C1700296B6A /* assp-a300-pap3-mcp-profile.cpp */,
 				C2C07C71D87C8FDC9BB724C4 /* cremonasoft-a310-pap3-mcp-profile.cpp */,
 				4E00EE0F4B7E9CEE0D96785F /* aerobask-dr401-pap3-mcp-profile.cpp */,
@@ -1602,6 +1608,7 @@
 				F662AA13304C339700FAC102 /* laminar-a333-ursa-minor-throttle-profile.cpp in Sources */,
 				F6C6E0342E8D5DAA00558F46 /* laminar-737-pap3-mcp-profile.cpp in Sources */,
 				B5800000000000000000B0F3 /* b58-pap3-mcp-profile.cpp in Sources */,
+				50C744ED27F94258EF78DC61 /* xcrafts-free-ejets-pap3-mcp-profile.cpp in Sources */,
 				4E533893BA73EA5E70921145 /* assp-a300-pap3-mcp-profile.cpp in Sources */,
 				3FB1F44B07B36E10668D9238 /* cremonasoft-a310-pap3-mcp-profile.cpp in Sources */,
 				0EDC0957957B5EED23545D62 /* aerobask-dr401-pap3-mcp-profile.cpp in Sources */,
@@ -1897,6 +1904,7 @@
 				F603CF722FCDA132005DF928 /* product-rmp.cpp in Sources */,
 				F6C6E0312E8D5DAA00558F46 /* laminar-737-pap3-mcp-profile.cpp in Sources */,
 				B5800000000000000000B0F4 /* b58-pap3-mcp-profile.cpp in Sources */,
+				3182BD36E073A71C8B4ECCA4 /* xcrafts-free-ejets-pap3-mcp-profile.cpp in Sources */,
 				D91102A861AC70410B80DB57 /* assp-a300-pap3-mcp-profile.cpp in Sources */,
 				39EC034E8BC922AE1741F29F /* cremonasoft-a310-pap3-mcp-profile.cpp in Sources */,
 				F4DA3810841090CF1BF667C5 /* aerobask-dr401-pap3-mcp-profile.cpp in Sources */,
